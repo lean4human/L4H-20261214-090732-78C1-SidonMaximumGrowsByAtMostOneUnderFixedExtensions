@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, let $F(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$.",
+      "id": "maximum-en",
+      "lean_fragment": "let F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun S : Finset ℕ =>\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $N$，令 $F(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东（Sidon）子集所能达到的最大基数。",
+      "id": "maximum-zh",
+      "lean_fragment": "((Finset.Icc 1 N).powerset.filter (fun S : Finset ℕ =>\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $A$ is Sidon if the sums $a+b$ over pairs $a,b\\in A$ with $a\\le b$ are all distinct.",
+      "id": "sidon-unordered-pairs",
+      "lean_fragment": "∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若所有满足 $a\\le b$ 的元素对 $a,b\\in A$ 所给出的和 $a+b$ 两两不同，就称 $A$ 为西东集。这里包括 $a=b$ 的元素对。",
+      "id": "sidon-repeated-summands",
+      "lean_fragment": "∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős asked whether for every fixed positive integer $k$ there is a threshold $N_0(k)$ such that the following inequality holds for every integer $N>N_0(k)$.",
+      "id": "fixed-increment-en",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N → F (N + k) ≤ F N + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "埃尔德什问，是否对每个固定的正整数 $k$，都存在阈值 $N_0(k)$，使下式对所有整数 $N>N_0(k)$ 成立。",
+      "id": "threshold-zh",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N → F (N + k) ≤ F N + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(N+k)\\le F(N)+1$$",
+      "id": "at-most-one",
+      "lean_fragment": "F (N + k) ≤ F N + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-536b7688a29aa57da5d6bc6b9fffe580d18c63bf",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target expresses the conjecture using a finite search over subsets of the interval. A verified proof would establish the eventual bound for every fixed positive increment. A verified disproof would exhibit a fixed positive increment with violations at arbitrarily large endpoints.",
+      "credit": "Paul Erdős stated the conjecture in his 1992 paper. Erdős, András Sárközy and Vera T. Sós restated it in 1994. Thomas F. Bloom indexes it as Erdős Problem 155, and the Formal Conjectures authors supplied an earlier Lean statement.",
+      "motivation": "A Sidon set has a unique unordered representation for each sum of two of its elements. This conjecture asks whether the largest possible size eventually increases by at most one when a fixed number of integers is appended to the interval.",
+      "statement": "For each positive integer $N$, let $F(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$. Erdős asked whether for every fixed positive integer $k$ there is a threshold $N_0(k)$ such that the following inequality holds for every integer $N>N_0(k)$.\n$$F(N+k)\\le F(N)+1$$",
+      "title": "Erdős Problem 155 on the maximum size of Sidon sets under fixed interval extensions"
+    },
+    "zh": {
+      "contribution": "Lean4Human 的目标用区间的有限子集定义最大基数。经核验的证明会对每个固定正增量建立最终上界。经核验的否证会给出一个固定正增量，并证明任意大的端点仍可违反上界。",
+      "credit": "保罗·埃尔德什在一九九二年的论文中写下这个猜想，随后与安德拉什·沙尔科齐、维拉·沙什于一九九四年重述。托马斯·布卢姆将其编为埃尔德什第一百五十五题。Formal Conjectures 作者组给出了已有的 Lean 陈述。",
+      "motivation": "西东集要求两个元素之和的无序表示唯一。这个猜想询问整数区间延长固定长度时，西东集的最大基数最终是否至多增加一。",
+      "statement": "对每个正整数 $N$，令 $F(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东（Sidon）子集所能达到的最大基数。埃尔德什问，是否对每个固定的正整数 $k$，都存在阈值 $N_0(k)$，使下式对所有整数 $N>N_0(k)$ 成立。\n$$F(N+k)\\le F(N)+1$$",
+      "title": "埃尔德什第 155 题关于西东集最大基数的固定增量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-090732-78C1-SidonMaximumGrowsByAtMostOneUnderFixedExtensions",
+  "review_scope": {
+    "boundary_cases": "阈值处不要求成立，阈值加一处必须成立。间隔增长一时可删除新增端点，保留其余西东元素。允许两个加数相同，因此集合 {1,2,3} 因 1+3 与 2+2 冲突而被剔除。",
+    "correspondence": {
+      "conclusion": "每个固定正增量对应的整个尾部都满足扩展后最大值至多为原值加一。证明目标是闭合的 wishpool_target_prop，否证目标是其否定。",
+      "correspondence": "双语题面与 revision 3 的管理记录逐字一致。冻结 Target.lean 的 Prop 包装内与管理记录的 Lean 输入一致。第（9）式的两侧、比较方向、增量、阈值依赖和严格尾部逐一对应。",
+      "definitions": "极值取闭区间内所有西东子集的最大基数。题面把无序带重的元素对写成非降序对，Lean 允许所有顺序，并只在两对相同或互换时接受相等的和。",
+      "hypotheses": "端点和增量按整数理解。量词先取任意正整数 k，再取可依赖于 k 的非负阈值，最终比较每个严格超过阈值的 N。对角加数属于西东定义。",
+      "reviewer": "site-review-5d413gKdaCcZO0eYwrEpOzNZLqGCTwHp_Y1LBSkKmpA",
+      "scope": "本站条目覆盖第（9）式及 Erdős Problems 155 的主问。第（10）式和索引附注涉及随端点增长的平方根量级增量。冻结外部 Lean 只登记主问的声明，附注保留为待办。",
+      "source_statement": "1992 年 Hardy–Ramanujan Journal 第 15 卷第 2 节印本第 37 页给出极值定义，第 38 页第（9）式及引导语给出固定增量猜想。HAL v1 的 PDF 第 5、6 页与印本页对应。1994 年印本第 345 页问题 4 重述相同的阈值顺序。"
+    },
+    "dependencies": "目标从 Mathlib 使用有限闭区间、幂集、筛选、基数、自然数运算及有界量词的判定。逐题回执指向 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 的 Finset/Defs.lean 第 319 至 323 行，可核对有限全称的实例。指定 KaTeX 0.19.1 严格渲染两种语言各 14 处题面及假设公式，两种语言的公式及行内、陈列模式一致。",
+    "domains": "区间是自然数闭区间，含两端。k 至少为 1，N₀ 可以为 0，N 严格大于 N₀。因而参与比较的区间上端点都为正。候选及加数来自有限子集。",
+    "nonvacuity": "幂集含空集，任意正端点还容纳单元素西东集，极值确实可达。每个自然阈值上方有无限多个端点。对单个小端点的反例可被提高阈值吸收。",
+    "preparer": "site-publication-536b7688a29aa57da5d6bc6b9fffe580d18c63bf",
+    "reviewer": "site-review-5d413gKdaCcZO0eYwrEpOzNZLqGCTwHp_Y1LBSkKmpA",
+    "source_sha256": "a093eeec20d04596fe867e0b36e55c74f51e25486792e0b11a3afb22691a8615",
+    "target_digest": "4bfb9fa64d2163e4da655512003a8acedd826600166457c8cb1b853182d8fd73"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some of my forgotten problems in number theory, Section 2, printed page 37 for the definition and printed page 38, equation (9), for the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the fixed-increment conjecture. Erdős, Sárközy and Sós restated it in 1994. The Formal Conjectures authors formalized the question.",
+    "revision": "536b7688a29aa57da5d6bc6b9fffe580d18c63bf",
+    "sha256": "a093eeec20d04596fe867e0b36e55c74f51e25486792e0b11a3afb22691a8615"
+  },
+  "source_digest": "a093eeec20d04596fe867e0b36e55c74f51e25486792e0b11a3afb22691a8615",
+  "sources": {
+    "README.md": {
+      "sha256": "a093eeec20d04596fe867e0b36e55c74f51e25486792e0b11a3afb22691a8615"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun S : Finset ℕ =>\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card\n∀ k : ℕ, 1 ≤ k → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N → F (N + k) ≤ F N + 1\n)\n",
+    "state": "preparing",
+    "target_digest": "4bfb9fa64d2163e4da655512003a8acedd826600166457c8cb1b853182d8fd73"
+  },
+  "target_id": "proposition"
+}

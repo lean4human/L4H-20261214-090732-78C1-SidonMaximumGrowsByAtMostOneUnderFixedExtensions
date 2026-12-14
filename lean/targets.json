@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-090732-78C1-SidonMaximumGrowsByAtMostOneUnderFixedExtensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4bfb9fa64d2163e4da655512003a8acedd826600166457c8cb1b853182d8fd73",
+      "source": {
+        "revision": "4e1fdba115bb0629c5427f9ca95eb7f1b7732a93",
+        "path": "README.md",
+        "sha256": "962f7e15d718d41df01238178d7a64d824055fac46389702f1cb4b39c426155f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some of my forgotten problems in number theory, Section 2, printed page 37 for the definition and printed page 38, equation (9), for the conjecture.",
+        "prior_credit": "Paul Erdős stated the fixed-increment conjecture. Erdős, Sárközy and Sós restated it in 1994. The Formal Conjectures authors formalized the question."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $F(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$. Erdős asked whether for every fixed positive integer $k$ there is a threshold $N_0(k)$ such that the following inequality holds for every integer $N>N_0(k)$.\n$$F(N+k)\\le F(N)+1$$",
+          "title": "Erdős Problem 155 on the maximum size of Sidon sets under fixed interval extensions",
+          "value": "The conjecture asks how quickly the largest possible size of a Sidon set can increase when the interval is extended by a fixed number of integers."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $F(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东（Sidon）子集所能达到的最大基数。埃尔德什问，是否对每个固定的正整数 $k$，都存在阈值 $N_0(k)$，使下式对所有整数 $N>N_0(k)$ 成立。\n$$F(N+k)\\le F(N)+1$$",
+          "title": "埃尔德什第 155 题关于西东集最大基数的固定增量猜想",
+          "value": "这个猜想询问整数区间延长固定长度时，西东集所能达到的最大基数可以增加多少。"
+        }
+      }
+    }
+  }
 }

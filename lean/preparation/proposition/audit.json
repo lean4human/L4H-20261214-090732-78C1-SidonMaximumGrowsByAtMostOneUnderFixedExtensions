@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N equal to one, the singleton is Sidon and is the largest candidate. At zero the interval is empty and its value is zero, outside the eventual comparison.",
+      "clause": "maximum-en",
+      "conclusion": "The function value is the attained maximum cardinality for each such interval. Any attaining candidate can be used to reason about the value.",
+      "definitions": "Finset.Icc 1 N gives the inclusive interval. Its powerset enumerates the candidates, filter retains Sidon sets, and sup Finset.card takes the largest natural cardinality.",
+      "dependencies": "This reads the Mathlib closed interval, powerset, finite filter, cardinality and natural order supremum directly in the registered target.",
+      "hypotheses": "The manuscript takes N positive. Both endpoints used by the conclusion are positive because N exceeds a natural threshold and the increment is positive.",
+      "nonvacuity": "The empty subset satisfies the filter, and at every positive endpoint the singleton containing one also satisfies it. A finite nonempty set of candidate sizes has a maximum.",
+      "quantifiers": "For each positive endpoint N, the local function ranges over every finite subset of the given interval. Which candidate attains the maximum can vary with N.",
+      "scope_and_credit": "The largest-integer definition appears on Erdős's 1992 printed page 37. The 1941 Erdős–Turán opening specifies positive integers, and the 1994 restatement explicitly names the interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 N 等于 2 时，集合 {1,2} 的三个无序带重和为 2、3、4，给出 F(2) 等于 2，检验了端点 2 被收录。",
+      "clause": "maximum-zh",
+      "conclusion": "得到 F(N) 与 F(N+k) 时使用同一极值定义。逐个候选比较有限基数即可取得每个区间的最优值。",
+      "definitions": "中文“最大基数”对应对 Finset.card 取有限上确界。幂集约束了候选的元素来源，筛选条件约束了哪些候选是西东集。",
+      "dependencies": "Finset.Icc 和 powerset 的成员条件给出闭区间及子集关系，自然数上的 sup 和 Finset.card 读出最大基数。",
+      "hypotheses": "区间明确从 1 开始并含 N。Lean 用自然数表示端点，主式中的 N 和 N+k 都满足正文的正整数前提。",
+      "nonvacuity": "空集提供极值计算的候选基线。任意正端点还允许单元素候选，使 F(N) 至少为 1。",
+      "quantifiers": "中文的“对每个正整数”逐个给定区间上端点。每个上端点对应一个新的幂集及其有限筛选，候选遍及该区间的所有子集。",
+      "scope_and_credit": "1992 年印本第 37 页写 largest integer。1994 年印本第 345 页的 maximal 由此按最大基数理解，1992 年第 39 页另行定义按包含关系极大。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A comparison of a pair with its reversal satisfies the second alternative regardless of its ordering. Both alternatives can hold when both entries coincide.",
+      "clause": "sidon-unordered-pairs",
+      "conclusion": "The disjunction forces componentwise equality in the original or reversed order. With sorted representatives, both permitted alternatives give the same representative.",
+      "definitions": "The manuscript chooses the nondecreasing representative of each unordered pair with repetition. Sorting both Lean pairs identifies those same representatives.",
+      "dependencies": "Natural addition is commutative, so sorting preserves the sum. Total order supplies the sorted representative and antisymmetry gives its uniqueness.",
+      "hypotheses": "All four natural summands must belong to S. Equal sums trigger the condition, while the definition places no additional hypothesis on the relative order of a Lean pair.",
+      "nonvacuity": "A singleton passes every repeated comparison. A comparison such as one plus three with two plus two fails in a set containing one, two and three.",
+      "quantifiers": "The four bounded universal quantifiers range independently over the same candidate S, covering every comparison of its two summand pairs.",
+      "scope_and_credit": "The 1994 abstract explicitly orders summands nondecreasingly. The pinned Formal Conjectures IsSidon definition uses the equivalent equal-or-swapped formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若两组都是同一元素与自身相加，第一分支成立。两种配对在这种情况下重合也符合西东条件。",
+      "clause": "sidon-repeated-summands",
+      "conclusion": "若 2 加 2 与 1 加 3 同时出现在候选集中，两组在任一排列下均不同，Lean 与中文定义都会排除该候选。",
+      "definitions": "中文的非降序约定保留对角元素对。Lean 以等和蕴含原序或互换后的逐项相等来表达同一个唯一表示性质。",
+      "dependencies": "成员域由有限集给定。自然数等式、合取、析取和有限有界全称提供滤词判定所需的可判定性。",
+      "hypotheses": "定义要求四项在集合中，等和时再检查配对。没有加入互异性条件，因此能比较对角和与两个不同元素的和。",
+      "nonvacuity": "含单个元素的候选有实际的对角和。含 1、2、3 的候选触发上述冲突，展示筛选会剔除集合。",
+      "quantifiers": "四个成员量词相互独立，取值范围均为同一有限集。因此比较的任一对或两对都可以在同一元素上取两次。",
+      "scope_and_credit": "Erdős 与 Turán 1941 年印本第 212 页及 1994 年论文印本第 329 页均允许取相同下标或相同元素，和本题中文约定一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard includes k equal to one. At k equal to zero the comparison would be an elementary reflexive bound with a larger right side, so adding that case would preserve truth.",
+      "clause": "fixed-increment-en",
+      "conclusion": "A proof must establish the comparison on a whole tail for each positive increment. A classical disproof needs a single positive increment with violations above every proposed threshold.",
+      "definitions": "A fixed extension replaces the original endpoint N by N+k. The same chosen k is used throughout the tail of endpoints in its universally quantified clause.",
+      "dependencies": "The pinned upstream atTop formulation on naturals means eventual validity from some endpoint. A weak cutoff M gives a strict cutoff M, and a strict cutoff N₀ gives a weak one at N₀+1.",
+      "hypotheses": "The guard 1 ≤ k selects the positive integers. The inner guard N₀ < N imposes the strict threshold from the English sentence.",
+      "nonvacuity": "Positive increments exist. For each proposed natural threshold the endpoint N₀+1 lies in its tail, which also contains every larger natural endpoint.",
+      "quantifiers": "For each natural k meeting the lower bound, first choose a natural N₀. Its witness may depend on that k and must work for every subsequent N strictly above it.",
+      "scope_and_credit": "The quantifier order follows Erdős 1992 page 38 and the explicit N₀(k) of Erdős, Sárközy and Sós 1994 Problem 4. The fixed k scope is also the main statement of Bloom's index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当阈值为零时，N 等于 1 已经进入尾部。一般阈值上等号位置 N 等于 N₀ 在严格前提下被排除。",
+      "clause": "threshold-zh",
+      "conclusion": "命题要求每个增量逐个得到一个适用阈值。经典否证需要固定一个正 k，并在每个候选阈值之后找出更大的失败端点。",
+      "definitions": "中文假设中的非负整数阈值对应 ℕ。对自然数 N，超过阈值产生一条从 N₀+1 开始的尾部。",
+      "dependencies": "自然数与超过非负阈值的整数按同一顺序识别。将任何整数阈值提高到零或更大仍保留原尾部上的断言。",
+      "hypotheses": "1 ≤ k 精确给出正整数约束。所有整数 N 只要超过非负 N₀ 就自动为正，故将通用量词写在 ℕ 上保留了中文范围。",
+      "nonvacuity": "任意阈值之后均有 N₀+1、N₀+2 等端点可选，严格性不会使命题因端点范围为空而成立。",
+      "quantifiers": "中文先固定正整数 k，再选可依赖于 k 的阈值，最后全称约束超过该阈值的 N。Lean 中存在量词位于两个全称量词之间，依赖顺序相同。",
+      "scope_and_credit": "中文阈值忠实传达第（9）式和 1994 年问题 4。第（10）式中的增量随 N 变化，是相邻的另一项猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extension may leave the maximum unchanged or increase it by one. With N equal to one and k equal to three, F(4) equals three and F(1) equals one, so an early failure can lie below the eventual threshold.",
+      "clause": "at-most-one",
+      "conclusion": "The comparison is an inclusive upper bound. Under interval inclusion the maximum is monotone, so the 1994 form F(N+k) minus F(N) at most one is equivalent.",
+      "definitions": "Both sides evaluate the same maximum-size function. The left side uses the extended interval and the right side adds one to the original interval's maximum cardinality.",
+      "dependencies": "The bound uses natural addition and the natural non-strict order. Interval inclusion gives the monotonicity needed to move between the upper-bound and difference formulations.",
+      "hypotheses": "A fixed positive k and an endpoint strictly above its threshold are the only guards. Sidon uniqueness is part of the shared definition of F.",
+      "nonvacuity": "For a unit extension, remove the new endpoint from any maximum candidate that contains it. The surviving Sidon subset loses at most one member, proving that special case. The general statement still quantifies over every fixed increment.",
+      "quantifiers": "The bound is inside the universal quantifier for N and applies at every eligible endpoint after the threshold selected for the given increment.",
+      "scope_and_credit": "Equation (9) is the conjectured upper bound. Equation (10) concerns floor of epsilon times square root of N. If that stronger eventual bound held for a fixed positive epsilon, monotonicity would imply equation (9) for each fixed k.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a95d9d1c91845a1c071bea4493ffbf88dc0ee1a2f78fc3533ff4d49074180d6",
+  "repository": "lean4human/L4H-20261214-090732-78C1-SidonMaximumGrowsByAtMostOneUnderFixedExtensions",
+  "reviewer_operation": "site-review-5d413gKdaCcZO0eYwrEpOzNZLqGCTwHp_Y1LBSkKmpA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "用 context.json 锁定 revision 3、提交 536b7688a29aa57da5d6bc6b9fffe580d18c63bf 和目标 SHA-256。重算 Target.lean 摘要，并核对管理记录同一修订的题号、发布路径、双语文本与 Lean 输入。简报所列 workers/1107-024 路径缺失，沿逐题实现回执和原始核读登记定位并独立校验纸本、目录快照和固定 Lean 的摘要。1992 原件为 hal-01108666v1，DOI 10.46298/hrj.1992.125，卷 15 页 34–50。PDF 第 5 页的印本第 37 页写 largest integer，PDF 第 6 页的印本第 38 页分别刊第（9）、（10）式。https://hal.science/hal-01108666v1/document#page=6\n1994 原件为 Journal of Number Theory 47，329–347，DOI 10.1006/jnth.1994.1040。PDF 第 1 页摘要和正文给出正整数与非降序配对约定，第 17 页的印本第 345 页第 12 节问题 4 明列每个 k 的 N₀(k) 及严格尾部，末句另提平方根增量。1992 年文献的可核书目年代为 1992 年，更早首提时间仍待考。1941 年 Erdős–Turán 印本第 212 页支持正整数和可重复加数的定义。https://real.mtak.hu/110604/1/1-s2.0-S0022314X84710407-main.pdf#page=17 https://old.renyi.hu/~p_erdos/1941-01.pdf#page=1\n分类核对通过。加法数论和加法组合学对应唯一和表示下的极值问题，研究论文对应所引原件，主要题型 conjecture 对应第（9）式的措辞，open-question 登记对应待解的闭合命题，Erdős problems 对应目录第 155 题。Bloom 的 2026-12-12 存档将固定增量列为主文，将平方根量级列为附注，显示证明阐释和证明主张均为零。这些引文分别支持原问、重述、题库索引和先前形式化，归功与各自用途吻合。https://www.erdosproblems.com/155\n固定外部 Lean 为 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos155.erdos_155。第 35 行定义 F，第 44 至 46 行登记 research open 并以 sorry 占位，第 48 行把平方根量级列为 TODO。文件头是 Apache License 2.0。固定组合学定义也采用该许可证，第 68 至 69 行的 IsSidon 和第 203 至 204 行的有限最大基数与本站展开式相符。该许可和声明支持已有形式化的署名。核读资料中未见覆盖第（9）式全部正增量的完整外部证明或否证，单步增量可由删新增端点直接解决。1992 年第 37 页所列上、下界控制 F(N) 的整体量级，其误差范围仍允许固定长度内出现不止一次的增长。第（10）式若对某个固定正 epsilon 最终成立，可由单调性推出第（9）式。本站准入审核只确认命题和来源，目标准入及正反解答验收依固定候选的正式 CI 和同一运行尝试的适用产物判定。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/155.lean#L32-L48 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Combinatorics/Basic.lean#L202-L204",
+  "source_digest": "a093eeec20d04596fe867e0b36e55c74f51e25486792e0b11a3afb22691a8615",
+  "target_id": "proposition"
+}
